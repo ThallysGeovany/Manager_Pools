@@ -1,0 +1,16 @@
+[project]
+name = "my-pools"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "datetime>=5.5",
+    "et-xmlfile>=2.0.0",
+    "numpy>=2.3.1",
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.1",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.4",
+    "supabase>=2.24.0",
+]

@@ -1,0 +1,27 @@
+id: GeckoTerminalPools
+namespace: cripto.pools
+
+tasks:
+  # 1) Rodar o script Python dentro do namespace
+  - id: Pools
+    type: io.kestra.plugin.scripts.python.Commands
+    namespaceFiles:
+      enabled: true
+    containerImage: python:3.13-slim
+    beforeCommands:
+      - pip install pandas
+      - pip install supabase
+      - pip install python-dotenv
+      - pip install requests
+    commands:
+      - python GeckoTerminalPools.py
+    env:
+      SUPABASE_URL: "{{ kv('SUPABASE_URL') }}"
+      SUPABASE_API_KEY: "{{ kv('SUPABASE_API_KEY') }}"
+
+triggers:
+  - id: schedule-run
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 9 * * *"
+    timezone: "America/Sao_Paulo"
+disabled: false
